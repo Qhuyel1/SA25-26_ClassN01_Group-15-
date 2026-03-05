@@ -1,0 +1,44 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+<h3 class="mb-4">Workout Progress</h3>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Exercise</th>
+            <th>Sets x Reps</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for detail, progress in data %}
+        <tr>
+            <td>{{ detail.exercise.name }}</td>
+            <td>{{ detail.sets }} x {{ detail.reps }}</td>
+            <td>
+                {{ progress.started_at.strftime('%H:%M') if progress and progress.started_at else '-' }}
+            </td>
+            <td>
+                {{ progress.completed_at.strftime('%H:%M') if progress and progress.completed_at else '-' }}
+            </td>
+            <td>
+                {% if progress and progress.is_completed %}
+                    <span class="badge bg-success">Completed</span>
+                {% elif progress %}
+                    <span class="badge bg-warning">In Progress</span>
+                {% else %}
+                    <span class="badge bg-secondary">Not Started</span>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="/trainer/schedules" class="btn btn-secondary mt-3">
+    ← Back to Schedules
+</a>
+{% endblock %}

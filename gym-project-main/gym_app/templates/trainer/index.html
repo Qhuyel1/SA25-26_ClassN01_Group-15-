@@ -1,0 +1,52 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary m-0">
+                <i class="fas fa-chalkboard-teacher"></i> TRAINER DASHBOARD
+            </h2>
+            <a href="{{ url_for('trainer.schedules') }}" class="btn btn-primary">
+                <i class="fas fa-list"></i> View Created Schedules
+            </a>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                MEMBERS WAITING FOR SCHEDULING
+            </div>
+            <div class="card-body">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Full Name</th>
+                            <th>Join Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in members %}
+                        <tr>
+                            <td>#{{ m.user_id }}</td>
+                            <td>
+                                <span class="fw-bold">{{ m.user.full_name }}</span><br>
+                                <small class="text-muted">{{ m.user.username }}</small>
+                            </td>
+                            <td>{{ m.join_date.strftime('%d/%m/%Y') }}</td>
+                            <td>
+                                <a href="{{ url_for('create_schedule', member_id=m.user_id) }}"
+                                   class="btn btn-sm btn-success">
+                                    <i class="fas fa-calendar-plus"></i> Create Workout Schedule
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

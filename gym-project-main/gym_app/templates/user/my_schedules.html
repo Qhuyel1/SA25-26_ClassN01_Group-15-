@@ -1,0 +1,47 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+<h2 class="mb-4 text-center">
+    <i class="fas fa-calendar-check me-2"></i>My Workout Schedule
+</h2>
+
+{% if schedules %}
+    {% for s in schedules %}
+    <div class="card mb-3 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <strong>Workout Date:</strong>
+            {{ s.session_date.strftime('%d/%m/%Y') if s.session_date else s.day_of_week }}
+        </div>
+
+        <div class="card-body">
+            <p>
+                <strong>Trainer:</strong>
+                {{ s.trainer.user.full_name }}
+            </p>
+
+            {% if s.notes %}
+            <p><strong>Notes:</strong> {{ s.notes }}</p>
+            {% endif %}
+
+            <h6 class="mt-3">Exercises:</h6>
+            <ul class="list-group">
+                {% for d in s.details %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="/workout-detail/{{ d.id }}" class="fw-bold text-decoration-none">
+                        {{ d.exercise.name }}
+                    </a>
+                    <span class="badge bg-secondary">
+                        {{ d.sets }} x {{ d.reps }}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info text-center">
+        You don’t have any workout schedules yet.
+    </div>
+{% endif %}
+{% endblock %}

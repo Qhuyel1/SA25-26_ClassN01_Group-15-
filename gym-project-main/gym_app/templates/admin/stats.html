@@ -1,0 +1,98 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold"><i class="fas fa-chart-line"></i> BÁO CÁO THỐNG KÊ NĂM {{ year }}</h2>
+        <a href="/admin" class="btn btn-secondary">Quay về trang Admin</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card bg-success text-white shadow h-100">
+                <div class="card-body text-center">
+                    <h1 class="display-4 fw-bold">{{ active_count }}</h1>
+                    <p class="fs-5">HỘI VIÊN ĐANG HOẠT ĐỘNG (ACTIVE)</p>
+                    <small>Số người có gói tập còn hạn sử dụng</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-info text-white shadow h-100">
+                <div class="card-body text-center">
+                    <h1 class="display-4 fw-bold">{{ total_users }}</h1>
+                    <p class="fs-5">TỔNG TÀI KHOẢN HỆ THỐNG</p>
+                    <small>Bao gồm Admin, HLV và Hội viên</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Biểu đồ Doanh thu (VNĐ)</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-success">Số lượng Hội viên đăng ký</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="memberChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // 1. Cấu hình Biểu đồ Doanh thu
+    const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctxRevenue, {
+        type: 'bar', // Dạng cột
+        data: {
+            labels: {{ rev_labels | tojson }},
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: {{ rev_values | tojson }},
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // 2. Cấu hình Biểu đồ Hội viên
+    const ctxMember = document.getElementById('memberChart').getContext('2d');
+    new Chart(ctxMember, {
+        type: 'line', // Dạng đường
+        data: {
+            labels: {{ mem_labels | tojson }},
+            datasets: [{
+                label: 'Hội viên',
+                data: {{ mem_values | tojson }},
+                fill: true,
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                tension: 0.3
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+    });
+</script>
+{% endblock %}

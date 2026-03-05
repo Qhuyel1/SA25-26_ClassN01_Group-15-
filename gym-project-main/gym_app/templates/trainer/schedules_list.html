@@ -1,0 +1,74 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary">
+                <i class="fas fa-calendar-alt"></i> WORKOUT SCHEDULE HISTORY
+            </h2>
+            <a href="/trainer" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body">
+                {% if schedules %}
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Workout Date</th>
+                            <th>Day</th>
+                            <th>Member</th>
+                            <th>Workout Details</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in schedules %}
+                        <tr>
+                            <!-- CLICK WORKOUT DATE -->
+                            <td>
+                                <a href="{{ url_for('trainer.schedule_progress', schedule_id=s.id) }}"
+                                   class="fw-bold text-decoration-none text-primary">
+                                    {{ s.session_date.strftime('%d/%m/%Y') }}
+                                </a>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    {{ s.day_of_week }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>{{ s.member.user.full_name }}</strong>
+                            </td>
+
+                            <td>
+                                <ul class="mb-0 ps-3">
+                                    {% for detail in s.details %}
+                                    <li>
+                                        <strong>{{ detail.exercise.name }}</strong>:
+                                        {{ detail.sets }} sets × {{ detail.reps }} reps
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+
+                            <td>{{ s.notes }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="alert alert-warning text-center">
+                    No workout schedules have been created yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
